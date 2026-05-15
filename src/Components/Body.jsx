@@ -1,22 +1,29 @@
-import Mypics from "../img/Mypics.jpeg"
-
+import Mypics from "../img/Mypics.jpeg";
+import { motion } from "framer-motion";
+import SkillBar from "./SkillBar";
+import {skills, SkillSet} from "./SkillSet";
 
 function Body() {
 
 
 
   return ( 
-   <div className="bg-[#0f172a]">
+   <div id="about" className="bg-[#0f172a]  h-auto w-full bg-cover bg-center inline-block items-center py-10 ">
          
          <div className="flex justify-end relative top-15 items-end font-bold ">
             <h1 className="text-white">01 <span className="text-green-600">—</span></h1>
            </div>
           
-      <div className="flex min-h-screen  px-8 gap-10 items-center flex-col md:flex-row mx-30">
+      <div className="flex px-8 gap-10 items-center flex-col md:flex-row mx-30">
 
-          <div>
+          <motion.div
+           initial={{ opacity:0, x:-50 }}
+            whileInView={{ opacity: 1, x:0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+          >
             <img src={Mypics} alt="" className="w-240 rounded-lg hover:scale-105 transition duration-300 cursor-pointer" />
-          </div>
+          </motion.div>
            
          <div className="">
             <div>
@@ -72,14 +79,23 @@ function Body() {
               </div>
 
                     <div className="mt-4">
-                     <button className="bg-green-600 text-white font-bold px-5 py-2 rounded-xl hover:bg-green-400 text-sm">DOWNLOAD CV</button>
+                     <motion.button whileHover={{scale:1.2}} href="#" className='text-black px-4 py-2 bg-green-500 rounded-lg hover:bg-green-600 hover:text-white transition-colors '>DOWNLOAD CV</motion.button>
                   </div>
                   
+
           </div>
 
            
 
 
+      </div>
+
+      <div className="px-6 py-4">
+        <div> <h1 className="pb-4 text-3xl text-white font-bold"><span className="underline decoration-green-500 decoration-2 underline-offset-8">My</span> Skills</h1></div>
+
+          <div >
+            {skills.map(s => <SkillSet key={s.name} {...s}/>)}
+          </div>
       </div>
     </div>
 

@@ -20,6 +20,10 @@
   }
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 @keyframes moveInCircle {
   0% {
     transform: rotate(0deg);
